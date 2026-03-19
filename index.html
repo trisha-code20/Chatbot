@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Chatbot</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #f3f8f8, #f3f8f8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Chat Container */
+.chat-container {
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Header */
+.chat-header {
+    background: #4facfe;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 15px 15px 0 0;
+}
+
+/* Chat box */
+.chat-box {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* Messages */
+.message {
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 70%;
+}
+
+.user {
+    background: #5695cc;
+    color: white;
+    margin-left: auto;
+}
+
+.bot {
+    background: #eee;
+}
+
+/* Input */
+.chat-input {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.chat-input button {
+    padding: 10px;
+    background: #4e93d0;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">My Chatbot 🤖</div>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("userInput");
+
+// Send message
+function sendMessage() {
+    let userText = input.value.trim();
+    if (userText === "") return;
+
+    addMessage(userText, "user");
+    input.value = "";
+
+    setTimeout(() => {
+        let botReply = getBotReply(userText);
+        addMessage(botReply, "bot");
+    }, 800);
+}
+
+// Add message to UI
+function addMessage(text, type) {
+    let msg = document.createElement("div");
+    msg.classList.add("message", type);
+    msg.innerText = text;
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Bot logic
+function getBotReply(input) {
+    input = input.toLowerCase();
+
+    if (input.includes("hello") || input.includes("hi")) {
+        return "Hello! 😊 How can I help you?";
+    }
+    else if (input.includes("name")) {
+        return "I am your chatbot assistant 🤖";
+    }
+    else if (input.includes("how are you")) {
+        return "I'm just code, but I'm working perfectly! 😄";
+    }
+    else if (input.includes("bye")) {
+        return "Goodbye! Have a nice day 👋";
+    }
+    else if (input.includes("weather")) {
+        return "I can't check real weather yet, but it's always cool here 😎";
+    }
+    else {
+        return "Sorry, I didn't understand that 😅";
+    }
+}
+
+// Enter key support
+input.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
